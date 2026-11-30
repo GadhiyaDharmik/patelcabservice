@@ -536,6 +536,72 @@
     </div>
   </section>
 
+  <!-- ======================== INTERACTIVE FARE ESTIMATOR ======================== -->
+  <section style="background:#f8f9fa;padding:72px 0" id="fare-calculator">
+    <div class="site-container">
+      <div style="text-align:center;margin-bottom:40px" class="reveal">
+        <div class="section-badge">Interactive Tool</div>
+        <h2 style="font-size:clamp(26px,3.5vw,40px);font-weight:800;color:#212529;margin-bottom:12px">Gujarat Cab Fare &amp; Distance Estimator</h2>
+        <p style="color:#666;font-size:15px;max-width:600px;margin:0 auto">Calculate approximate highway distance, travel duration, and estimated cab fare across major Gujarat routes before you book.</p>
+      </div>
+      <div style="max-width:900px;margin:0 auto;background:#fff;border-radius:20px;padding:32px;box-shadow:0 4px 28px rgba(0,0,0,.06);border:1px solid rgba(0,0,0,.06)" class="reveal">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:24px">
+          <div>
+            <label for="calc-from" style="display:block;font-size:13px;font-weight:600;color:#212529;margin-bottom:6px">Pickup City</label>
+            <select id="calc-from" style="width:100%;padding:12px 14px;border:1.5px solid rgba(0,0,0,.12);border-radius:10px;font-family:'Poppins',sans-serif;font-size:14px;color:#212529;background:#fff">
+              <option value="Ahmedabad" selected>Ahmedabad</option>
+              <option value="Rajkot">Rajkot</option>
+              <option value="Surat">Surat</option>
+              <option value="Vadodara">Vadodara</option>
+              <option value="Jamnagar">Jamnagar</option>
+              <option value="Dwarka">Dwarka</option>
+              <option value="Somnath">Somnath</option>
+              <option value="Bhavnagar">Bhavnagar</option>
+              <option value="Junagadh">Junagadh</option>
+            </select>
+          </div>
+          <div>
+            <label for="calc-to" style="display:block;font-size:13px;font-weight:600;color:#212529;margin-bottom:6px">Drop City</label>
+            <select id="calc-to" style="width:100%;padding:12px 14px;border:1.5px solid rgba(0,0,0,.12);border-radius:10px;font-family:'Poppins',sans-serif;font-size:14px;color:#212529;background:#fff">
+              <option value="Rajkot" selected>Rajkot</option>
+              <option value="Ahmedabad">Ahmedabad</option>
+              <option value="Surat">Surat</option>
+              <option value="Vadodara">Vadodara</option>
+              <option value="Jamnagar">Jamnagar</option>
+              <option value="Dwarka">Dwarka</option>
+              <option value="Somnath">Somnath</option>
+              <option value="Bhavnagar">Bhavnagar</option>
+              <option value="Junagadh">Junagadh</option>
+            </select>
+          </div>
+          <div>
+            <label for="calc-trip" style="display:block;font-size:13px;font-weight:600;color:#212529;margin-bottom:6px">Trip Type</label>
+            <select id="calc-trip" style="width:100%;padding:12px 14px;border:1.5px solid rgba(0,0,0,.12);border-radius:10px;font-family:'Poppins',sans-serif;font-size:14px;color:#212529;background:#fff">
+              <option value="oneway">One-Way Drop</option>
+              <option value="round">Round Trip</option>
+            </select>
+          </div>
+          <div>
+            <label for="calc-car" style="display:block;font-size:13px;font-weight:600;color:#212529;margin-bottom:6px">Vehicle Type</label>
+            <select id="calc-car" style="width:100%;padding:12px 14px;border:1.5px solid rgba(0,0,0,.12);border-radius:10px;font-family:'Poppins',sans-serif;font-size:14px;color:#212529;background:#fff">
+              <option value="sedan">Sedan (Dzire / Aura) · ₹12/km</option>
+              <option value="ertiga">MPV (Maruti Ertiga) · ₹16/km</option>
+              <option value="innova">SUV (Innova Crysta) · ₹20/km</option>
+            </select>
+          </div>
+        </div>
+        <div id="calc-result" style="background:#f8f9fa;border:1px solid rgba(0,0,0,.06);border-radius:14px;padding:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+          <div>
+            <div style="font-size:13px;color:#666;margin-bottom:4px" id="calc-route-label">Ahmedabad → Rajkot (One-Way Drop)</div>
+            <div style="font-size:26px;font-weight:800;color:#212529" id="calc-fare-label">Est. ₹2,499 – ₹2,700</div>
+            <div style="font-size:13px;color:#555;margin-top:4px" id="calc-meta-label">Distance: ~215 km · Est. Time: 4.5–5 hrs · Tolls &amp; parking extra at actuals</div>
+          </div>
+          <a href="tel:+919879677359" class="btn-brand" style="padding:12px 24px;font-size:14px">Get Exact Quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ======================== ABOUT ======================== -->
   <section style="background:#fff;padding:80px 0" id="about">
     <div class="site-container">
@@ -943,7 +1009,6 @@
         <p style="color:#666;font-size:16px;max-width:640px;margin:0 auto">We publish only genuine customer feedback from our official Google Business Profile. Read real passenger experiences or share your own trip feedback directly on Google.</p>
       </div>
 
-      <!-- NOTE: Paste genuine GBP review quotes below with reviewer name, star rating, and date once provided -->
       <div class="gbp-banner reveal">
         <div style="max-width:680px">
           <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:10px">
@@ -1639,6 +1704,85 @@
         window.location.href = window.location.protocol === 'file:' ? 'thank-you.html' : '/thank-you';
       }, 300);
     });
+
+    // Interactive Fare & Distance Estimator
+    (function () {
+      const distMap = {
+        'Ahmedabad-Rajkot': [215, '4.5–5 hrs', 2499],
+        'Ahmedabad-Surat': [270, '5–5.5 hrs', 3499],
+        'Ahmedabad-Vadodara': [112, '2–2.5 hrs', 1799],
+        'Ahmedabad-Jamnagar': [305, '6–6.5 hrs', 3899],
+        'Ahmedabad-Dwarka': [450, '7.5–8.5 hrs', 5499],
+        'Ahmedabad-Somnath': [410, '7–8 hrs', 4999],
+        'Ahmedabad-Bhavnagar': [175, '3.5–4 hrs', 2399],
+        'Ahmedabad-Junagadh': [320, '6–6.5 hrs', 3999],
+        'Rajkot-Surat': [440, '7.5–8.5 hrs', 5299],
+        'Rajkot-Vadodara': [290, '5.5–6 hrs', 3599],
+        'Rajkot-Jamnagar': [92, '2 hrs', 1599],
+        'Rajkot-Dwarka': [230, '4–4.5 hrs', 2899],
+        'Rajkot-Somnath': [195, '3.5–4 hrs', 2499],
+        'Rajkot-Bhavnagar': [175, '3.5 hrs', 2399],
+        'Rajkot-Junagadh': [105, '2–2.5 hrs', 1699],
+        'Surat-Vadodara': [155, '3 hrs', 2199],
+        'Surat-Jamnagar': [530, '9.5 hrs', 6499],
+        'Surat-Dwarka': [670, '12 hrs', 7999],
+        'Surat-Somnath': [630, '11 hrs', 7499],
+        'Surat-Bhavnagar': [365, '6.5–7 hrs', 4499],
+        'Surat-Junagadh': [545, '9.5 hrs', 6699],
+        'Vadodara-Jamnagar': [380, '7 hrs', 4599],
+        'Vadodara-Dwarka': [520, '9–10 hrs', 6299],
+        'Vadodara-Somnath': [480, '8.5–9.5 hrs', 5899],
+        'Vadodara-Bhavnagar': [215, '4–4.5 hrs', 2699],
+        'Vadodara-Junagadh': [395, '7–7.5 hrs', 4799],
+        'Jamnagar-Dwarka': [140, '2.5–3 hrs', 1999],
+        'Jamnagar-Somnath': [245, '4.5–5 hrs', 3099],
+        'Jamnagar-Bhavnagar': [260, '5 hrs', 3299],
+        'Jamnagar-Junagadh': [155, '3 hrs', 2199],
+        'Dwarka-Somnath': [235, '4.5 hrs', 2999],
+        'Dwarka-Bhavnagar': [400, '7.5 hrs', 4899],
+        'Dwarka-Junagadh': [215, '4 hrs', 2699],
+        'Somnath-Bhavnagar': [265, '5 hrs', 3299],
+        'Somnath-Junagadh': [95, '2 hrs', 1599],
+        'Bhavnagar-Junagadh': [215, '4–4.5 hrs', 2699]
+      };
+      const rates = { sedan: 12, ertiga: 16, innova: 20 };
+      const mult = { sedan: 1, ertiga: 1.38, innova: 1.7 };
+      const fromEl = document.getElementById('calc-from');
+      const toEl = document.getElementById('calc-to');
+      const tripEl = document.getElementById('calc-trip');
+      const carEl = document.getElementById('calc-car');
+      const routeLbl = document.getElementById('calc-route-label');
+      const fareLbl = document.getElementById('calc-fare-label');
+      const metaLbl = document.getElementById('calc-meta-label');
+      if (!fromEl || !toEl || !tripEl || !carEl) return;
+
+      function updateCalc() {
+        const f = fromEl.value, t = toEl.value, trip = tripEl.value, car = carEl.value;
+        if (f === t) {
+          routeLbl.textContent = `${f} Local City Cab`;
+          fareLbl.textContent = `Starts @ ₹${car === 'sedan' ? '1,800' : car === 'ertiga' ? '2,400' : '3,200'} (8 hrs / 80 km)`;
+          metaLbl.textContent = `Local city package · Rate: ₹${rates[car]}/km for extra distance`;
+          return;
+        }
+        const key = distMap[`${f}-${t}`] ? `${f}-${t}` : `${t}-${f}`;
+        const info = distMap[key] || [220, '4.5 hrs', 2600];
+        const km = info[0], dur = info[1], baseOneWay = info[2];
+        if (trip === 'oneway') {
+          const est = Math.round((baseOneWay * mult[car]) / 50) * 50;
+          routeLbl.textContent = `${f} → ${t} (One-Way Drop)`;
+          fareLbl.textContent = `Est. ₹${est.toLocaleString('en-IN')} – ₹${(est + 300).toLocaleString('en-IN')}`;
+          metaLbl.textContent = `Distance: ~${km} km · Est. Time: ${dur} · Tolls & parking extra at actuals`;
+        } else {
+          const totalKm = km * 2;
+          const est = Math.round((totalKm * rates[car]) / 50) * 50;
+          routeLbl.textContent = `${f} ↔ ${t} (Round Trip)`;
+          fareLbl.textContent = `Est. ₹${est.toLocaleString('en-IN')} (@ ₹${rates[car]}/km)`;
+          metaLbl.textContent = `Total Distance: ~${totalKm} km · One-Way Time: ${dur} · Tolls, parking & driver allowance extra`;
+        }
+      }
+      [fromEl, toEl, tripEl, carEl].forEach(el => el.addEventListener('change', updateCalc));
+      updateCalc();
+    })();
   </script>
 
 </body>
