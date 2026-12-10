@@ -6,6 +6,9 @@
 
 html {
   scroll-behavior: smooth;
+  /* Mobile browsers ignore overflow-x on body alone: lock both html and body */
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 body {
@@ -13,6 +16,20 @@ body {
   color: #212529;
   overflow-x: hidden;
   width: 100%;
+  max-width: 100%;
+  position: relative;
+}
+
+@supports (overflow: clip) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+}
+
+img,
+video,
+iframe {
   max-width: 100%;
 }
 
@@ -162,6 +179,8 @@ body {
 /* Hero */
 .hero-section {
   min-height: 100vh;
+  max-width: 100%;
+  contain: paint;
   background: linear-gradient(135deg, #1a1c1e 0%, #282b2e 60%, #1a1c1e 100%);
   position: relative;
   overflow: hidden;
@@ -185,6 +204,8 @@ body {
   position: absolute;
   border-radius: 50%;
   pointer-events: none;
+  max-width: 100vw;
+  max-height: 100vw;
 }
 
 @keyframes pulse-glow {
